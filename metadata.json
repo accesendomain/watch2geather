@@ -1,0 +1,6 @@
+{
+  "name": "FrameTwo",
+  "description": "Private co-watching screening room for two with synchronized MP4 and HLS (.m3u8) playback and real-time chat.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
