@@ -161,6 +161,20 @@ app.prepare().then(() => {
     if (req.url && req.url.startsWith('/socket.io')) {
       return;
     }
+    if (req.url && req.url.split('?')[0] === '/api/realtime-mode') {
+      res.writeHead(200, {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store, no-cache, must-revalidate',
+      });
+      res.end(
+        JSON.stringify({
+          websocketAvailable: true,
+          socketUrl: null,
+          store: 'websocket',
+        })
+      );
+      return;
+    }
     const parsedUrl = parse(req.url || '/', true);
     handle(req, res, parsedUrl);
   });
